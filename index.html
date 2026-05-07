@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RackNova Networks | Enterprise Network Infrastructure Experts</title>
+    <meta name="description" content="RackNova Networks provides secure, scalable, and reliable enterprise network support and datacenter implementation. 24/7 NOC services.">
+    
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="RackNova Networks | Network Infrastructure Experts">
+    <meta property="og:description" content="Enterprise-grade network design, implementation, and 24/7 monitoring.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://racknovanetworks.com">
+
+    <!-- Favicon (uses your logo) -->
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Lucide via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #0066FF; /* Electric Blue */
+            --primary-dark: #0044AA;
+            --bg-dark: #0A0F1E; /* Deep Navy */
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(15, 23, 42, 0.8);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+            transform: translateY(-2px);
+        }
+
+        .text-center { text-align: center; }
+        .gradient-text {
+            background: linear-gradient(90deg, #FFFFFF, #0066FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span { color: var(--primary); }
+
+        /* --- Custom Logo Image --- */
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            transition: var(--transition);
+        }
+
+        header.scrolled .logo-img {
+            height: 42px;
+        }
+
+        .footer-brand .logo-img {
+            height: 60px;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(0, 102, 255, 0.15) 0%, transparent 40%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .network-blob {
+            width: 100%;
+            height: 400px;
+            background: var(--primary);
+            filter: blur(100px);
+            opacity: 0.2;
+            position: absolute;
+            z-index: -1;
+        }
+
+        .hero-img {
+            width: 100%;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .trust-badges {
+            margin-top: 3rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+        }
+
+        /* --- Service Cards --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 16px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Tech Stack Grid --- */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .tech-logo {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-weight: 600;
+            filter: grayscale(1);
+            transition: var(--transition);
+        }
+
+        .tech-logo:hover {
+            filter: grayscale(0);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* --- NOC Section --- */
+        .noc-banner {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            border-radius: 24px;
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- Views Management --- */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Contact Form --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 5rem 0 2rem 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- WhatsApp Float --- */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .hero-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-visual { display: none; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .section-padding { padding: 60px 0; }
+            .hero-btns { flex-direction: column; }
+            .logo-img { height: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" onclick="showView('home')">
+                    <img src="logo.png" alt="RackNova Networks" class="logo-img">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showView('home')" class="active">Home</a></li>
+                    <li><a href="#" onclick="showView('services')">Services</a></li>
+                    <li><a href="#" onclick="showView('about')">About Us</a></li>
+                    <li><a href="#" onclick="showView('contact')">Contact</a></li>
+                </ul>
+                <div class="mobile-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- VIEWS -->
+
+    <!-- 1. HOMEPAGE VIEW -->
+    <div id="home-view" class="page-view active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h1 class="gradient-text">Enterprise Network Infrastructure Experts</h1>
+                        <p>Secure, scalable, and reliable network solutions tailored for modern organizations. We build the backbone of your digital transformation.</p>
+                        <div class="hero-btns">
+                            <a href="#" class="btn btn-primary" onclick="showView('contact')">Request Network Assessment</a>
+                            <a href="#" class="btn btn-secondary" onclick="showView('services')">Talk to a Network Expert</a>
+                        </div>
+                        <div class="trust-badges">
+                            <div class="badge"><i data-lucide="clock-4" size="16"></i> 24/7 NOC Support</div>
+                            <div class="badge"><i data-lucide="activity" size="16"></i> 99.99% Uptime</div>
+                            <div class="badge"><i data-lucide="shield-check" size="16"></i> Fast Response</div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="network-blob"></div>
+                        <div class="hero-img">
+                            <!-- Visual placeholder representing a network rack / console -->
+                            <div style="background: #1e293b; border-radius: 10px; height: 350px; overflow: hidden; display: flex; flex-direction: column;">
+                                <div style="background: #334155; height: 30px; display: flex; align-items: center; padding: 0 10px; gap: 5px;">
+                                    <div style="width: 8px; height: 8px; background: #ff5f56; border-radius: 50%;"></div>
+                                    <div style="width: 8px; height: 8px; background: #ffbd2e; border-radius: 50%;"></div>
+                                    <div style="width: 8px; height: 8px; background: #27c93f; border-radius: 50%;"></div>
+                                </div>
+                                <div style="padding: 20px; font-family: monospace; font-size: 0.8rem; color: #10b981;">
+                                    > racknova_net status... OK<br>
+                                    > checking node 01-DC-04... ONLINE<br>
+                                    > throughput: 40Gbps<br>
+                                    > security protocol: ACTIVE<br>
+                                    > encryption layer 3: ENABLED<br>
+                                    > _
+                                </div>
+                                <div style="margin-top: auto; padding: 20px;">
+                                    <div style="height: 4px; background: #334155; width: 100%; border-radius: 2px;">
+                                        <div style="height: 100%; background: var(--primary); width: 75%;"></div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.7rem; color: var(--text-muted);">
+                                        <span>Network Load</span>
+                                        <span>75% Efficiency</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services Summary -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Core Solutions</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Specialized network support and implementation services designed for enterprise availability.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon"><i data-lucide="building-2"></i></div>
+                        <h3>Datacenter Implementation</h3>
+                        <p>Complete lifecycle management of datacenter network infrastructure, from high-performance switching to structured cabling.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i data-lucide="shield-check"></i></div>
+                        <h3>Firewall & Security</h3>
+                        <p>Enterprise-grade security perimeter setup, including NGFW deployment, IDS/IPS management, and Zero Trust architectures.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i data-lucide="activity"></i></div>
+                        <h3>24/7 NOC Services</h3>
+                        <p>Proactive monitoring and management of your global infrastructure to ensure maximum uptime and immediate incident response.</p>
+                    </div>
+                </div>
+                <div class="text-center" style="margin-top: 3rem;">
+                    <a href="#" onclick="showView('services')" class="btn btn-secondary">View All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Section -->
+        <section class="section-padding" style="background: rgba(255, 255, 255, 0.02);">
+            <div class="container">
+                <div class="grid-3">
+                    <div style="display: flex; gap: 1.5rem;">
+                        <i data-lucide="award" style="color: var(--primary); flex-shrink: 0;"></i>
+                        <div>
+                            <h4>Certified Experts</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Our engineers hold top-tier certifications from Cisco, Fortinet, and Juniper.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1.5rem;">
+                        <i data-lucide="zap" style="color: var(--primary); flex-shrink: 0;"></i>
+                        <div>
+                            <h4>SLA Guaranteed</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Defined response times and uptime guarantees backed by rigid enterprise SLAs.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1.5rem;">
+                        <i data-lucide="eye" style="color: var(--primary); flex-shrink: 0;"></i>
+                        <div>
+                            <h4>Full Visibility</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Transparent reporting and real-time dashboards for all your network assets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="section-padding">
+            <div class="container text-center">
+                <h4 style="text-transform: uppercase; letter-spacing: 2px; color: var(--primary); font-size: 0.9rem; margin-bottom: 2rem;">Technologies We Master</h4>
+                <div class="tech-grid">
+                    <div class="tech-logo">CISCO</div>
+                    <div class="tech-logo">FORTINET</div>
+                    <div class="tech-logo">JUNIPER</div>
+                    <div class="tech-logo">SOPHOS</div>
+                    <div class="tech-logo">PFSENSE</div>
+                    <div class="tech-logo">MIKROTIK</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOC Highlight -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="noc-banner">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">24/7 Global NOC Support</h2>
+                    <p style="color: #cbd5e1; max-width: 700px; margin: 0 auto 2.5rem auto;">While your business sleeps, our Global Network Operations Center (NOC) is wide awake, monitoring metrics and mitigating threats before they impact your operations.</p>
+                    <a href="#" class="btn btn-primary" onclick="showView('contact')">Activate Managed Support</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 2. SERVICES VIEW -->
+    <div id="services-view" class="page-view">
+        <section class="section-padding" style="padding-top: 150px;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 5rem;">
+                    <h1 class="gradient-text">Our Specializations</h1>
+                    <p style="color: var(--text-muted);">End-to-end network services for mission-critical environments.</p>
+                </div>
+
+                <!-- Service Rows -->
+                <div style="display: flex; flex-direction: column; gap: 6rem;">
+                    
+                    <!-- Row 1 -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                        <div>
+                            <span style="color: var(--primary); font-weight: 600;">01</span>
+                            <h2 style="margin: 1rem 0;">Enterprise Network Design & Architecture</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 2rem;">We create robust network blueprints that support high-density traffic and complex routing requirements. Our designs prioritize redundancy, security, and future scalability.</p>
+                            <ul style="list-style: none; color: var(--text-muted); margin-bottom: 2rem;">
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--primary); width: 16px;"></i> High-level & Low-level Design (HLD/LLD)</li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--primary); width: 16px;"></i> Capacity Planning & Traffic Analysis</li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--primary); width: 16px;"></i> Scalability Audits</li>
+                            </ul>
+                            <a href="#" class="btn btn-secondary" onclick="showView('contact')">Consult an Architect</a>
+                        </div>
+                        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; height: 300px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="layers" size="100" style="color: var(--primary); opacity: 0.5;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                        <div style="order: 2;">
+                            <span style="color: var(--primary); font-weight: 600;">02</span>
+                            <h2 style="margin: 1rem 0;">Firewall & Secure Remote Access (VPN)</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 2rem;">Protecting the perimeter is non-negotiable. We implement enterprise firewalls and secure VPN tunnels that allow your workforce to connect safely from anywhere.</p>
+                            <ul style="list-style: none; color: var(--text-muted); margin-bottom: 2rem;">
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--primary); width: 16px;"></i> IPsec & SSL VPN Deployment</li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--primary); width: 16px;"></i> UTM / Next-Gen Firewall Configuration</li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--primary); width: 16px;"></i> Site-to-Site Connectivity</li>
+                            </ul>
+                            <a href="#" class="btn btn-secondary" onclick="showView('contact')">Secure Your Perimeter</a>
+                        </div>
+                        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; height: 300px; display: flex; align-items: center; justify-content: center; order: 1;">
+                            <i data-lucide="lock" size="100" style="color: var(--primary); opacity: 0.5;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Additional Grid for smaller services -->
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3>LAN/WAN Setup</h3>
+                            <p>Optimized local and wide area network configurations to ensure seamless data flow across branches.</p>
+                        </div>
+                        <div class="card">
+                            <h3>ISP Redundancy</h3>
+                            <p>BGP implementation and SD-WAN failover setups to ensure zero downtime during link outages.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Troubleshooting</h3>
+                            <p>Expert-led incident response for complex network outages and latency issues.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. ABOUT VIEW -->
+    <div id="about-view" class="page-view">
+        <section class="section-padding" style="padding-top: 150px;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 5rem;">
+                    <h1 class="gradient-text">Engineering Trust</h1>
+                    <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto;">RackNova Networks was founded on the principle that modern business depends entirely on the stability of its underlying network. We don't just fix routers; we ensure business continuity.</p>
+                </div>
+
+                <div class="grid-3" style="margin-bottom: 6rem;">
+                    <div class="card">
+                        <h4>Our Mission</h4>
+                        <p>To provide organizations with world-class network engineering that eliminates downtime and secures critical data assets.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Our Vision</h4>
+                        <p>To be the global benchmark for enterprise network support, known for precision, speed, and technical excellence.</p>
+                    </div>
+                    <div class="card">
+                        <h4>SLA Commitment</h4>
+                        <p>We pride ourselves on 15-minute emergency response times and 99.9% resolution success rates for Tier 3 network incidents.</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-card); padding: 4rem; border-radius: 24px; border: 1px solid var(--border);">
+                    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                        <h2 style="margin-bottom: 2rem;">The Security-First Approach</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">In every cable we run and every route we configure, security is at the core. We integrate compliance requirements and threat mitigation directly into the network architecture, not as an afterthought.</p>
+                        <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;">
+                            <div>
+                                <h3 style="color: var(--primary);">20+</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Network Certifications</p>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--primary);">150+</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Enterprise Clients</p>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--primary);">500k+</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Nodes Monitored</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 4. CONTACT VIEW -->
+    <div id="contact-view" class="page-view">
+        <section class="section-padding" style="padding-top: 150px;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <h1 class="gradient-text">Let's Talk Infrastructure</h1>
+                    <p style="color: var(--text-muted);">Connect with a senior network engineer for a comprehensive evaluation.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div>
+                        <div style="margin-bottom: 3rem;">
+                            <h3 style="margin-bottom: 1.5rem;">Reach Us</h3>
+                            <div style="display: flex; flex-direction: column; gap: 2rem;">
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <div style="color: var(--primary);"><i data-lucide="mail"></i></div>
+                                    <div>
+                                        <p style="font-size: 0.9rem; color: var(--text-muted);">General Inquiries</p>
+                                        <p>contact@racknovanetworks.com</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <div style="color: var(--primary);"><i data-lucide="phone"></i></div>
+                                    <div>
+                                        <p style="font-size: 0.9rem; color: var(--text-muted);">Enterprise Sales</p>
+                                        <p>+1 (888) RACK-NOVA</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <div style="color: var(--primary);"><i data-lucide="map-pin"></i></div>
+                                    <div>
+                                        <p style="font-size: 0.9rem; color: var(--text-muted);">Headquarters</p>
+                                        <p>Tech Plaza, Silicon Valley, CA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 2rem; background: rgba(0, 102, 255, 0.1); border: 1px solid var(--primary); border-radius: 12px;">
+                            <h4 style="color: var(--primary); margin-bottom: 1rem;">Emergency Support</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-light);">Current clients with 24/7 SLA coverage can dial the dedicated NOC hotline for immediate Tier 3 assistance.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <form id="mainContactForm">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Business Email</label>
+                                <input type="email" id="email" placeholder="john@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Service Required</label>
+                                <select style="width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); padding: 1rem; border-radius: 8px; color: white;">
+                                    <option>Network Assessment</option>
+                                    <option>Datacenter Implementation</option>
+                                    <option>Managed NOC Support</option>
+                                    <option>Security/Firewall Audit</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Project Brief</label>
+                                <textarea id="message" rows="4" placeholder="How can our engineers help you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/yournumber" class="wa-float" target="_blank">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="logo.png" alt="RackNova Networks" class="logo-img">
+                    </a>
+                    <p>Enterprise Network Support & Datacenter Network Implementation. Secure, Scalable, and Professional.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#" onclick="showView('about')">About Us</a></li>
+                        <li><a href="#" onclick="showView('contact')">Careers</a></li>
+                        <li><a href="#" onclick="showView('contact')">Certifications</a></li>
+                        <li><a href="#">SLA Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#" onclick="showView('services')">Network Design</a></li>
+                        <li><a href="#" onclick="showView('services')">Firewall Management</a></li>
+                        <li><a href="#" onclick="showView('services')">NOC Monitoring</a></li>
+                        <li><a href="#" onclick="showView('services')">Incident Response</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Newsletter</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Receive industry updates on network security and implementation.</p>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="email" placeholder="Email" style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border); background: transparent; color: white; width: 100%;">
+                        <button class="btn btn-primary" style="padding: 0.5rem 1rem;"><i data-lucide="send" size="16"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RackNova Networks (racknovanetworks.com). All Rights Reserved. Enterprise Infrastructure Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Sticky Header Logic
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Simple View Switcher (Pure JS SPA)
+        function showView(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.page-view');
+            views.forEach(view => view.classList.remove('active'));
+
+            // Deactivate all nav links
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Show target view
+            const activeView = document.getElementById(viewId + '-view');
+            if (activeView) {
+                activeView.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // Set active nav link
+            const activeLink = Array.from(navLinks).find(link => link.innerText.toLowerCase() === viewId.toLowerCase());
+            if (activeLink) activeLink.classList.add('active');
+
+            // Close mobile menu if open (Logic below)
+        }
+
+        // Form Validation Logic
+        const contactForm = document.getElementById('mainContactForm');
+        if(contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = contactForm.querySelector('button');
+                const originalText = btn.innerText;
+                
+                // Visual feedback
+                btn.innerText = "Sending...";
+                btn.style.opacity = "0.7";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerText = "Message Sent Successfully";
+                    btn.style.backgroundColor = "#27c93f";
+                    contactForm.reset();
+                    
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.style.backgroundColor = "var(--primary)";
+                        btn.style.opacity = "1";
+                        btn.disabled = false;
+                    }, 3000);
+                }, 1500);
+            });
+        }
+
+        // Simple Animation Observer
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .hero-content, .hero-visual').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            el.style.transition = "all 0.6s ease-out";
+            observer.observe(el);
+        });
+
+        // Mobile Menu Logic
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        mobileToggle.addEventListener('click', () => {
+            const isVisible = navLinks.style.display === 'flex';
+            if (isVisible) {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'var(--bg-dark)';
+                navLinks.style.padding = '2rem';
+                navLinks.style.borderBottom = '1px solid var(--border)';
+            }
+        });
+    </script>
+</body>
+</html>
